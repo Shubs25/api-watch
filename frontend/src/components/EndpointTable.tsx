@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Endpoint, EndpointWithHealth } from '../type/endpoint'
 
 // type Endpoint = {
@@ -11,8 +12,9 @@ import type { Endpoint, EndpointWithHealth } from '../type/endpoint'
 // }
 
 type EndpointTableProps = {
-    endpoints: EndpointWithHealth[];
-    onCheck: (endpointId: string) => Promise<void>
+    endpoints: EndpointWithHealth[],
+    onCheck: (endpointId: string) => Promise<void>,
+    isCheckNowLoading: boolean
 }
 
 // const mockEndpoints: EndpointWithHealth[] = [
@@ -45,7 +47,7 @@ type EndpointTableProps = {
 //     },
 // ]
 
-function EndpointTable({ endpoints, onCheck }: EndpointTableProps) {
+function EndpointTable({ endpoints, onCheck, isCheckNowLoading }: EndpointTableProps) {
     return (
         <div className="mt-10 bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
 
@@ -140,13 +142,23 @@ function EndpointTable({ endpoints, onCheck }: EndpointTableProps) {
                                     <td className="px-6 py-4 text-sm text-slate-400">
                                         <button
                                             onClick={() => onCheck(endpoint.id)}
-                                            disabled={!endpoint.active}
-                                            className="px-3 py-1.5 rounded-lg text-xs font-medium
+                                            disabled={!endpoint.active || isCheckNowLoading}
+                                            className={`px-3 py-1.5 rounded-lg text-xs font-medium
                                                     bg-indigo-500/10 text-indigo-400
                                                     hover:bg-indigo-500/20
-                                                    disabled:opacity-40 disabled:cursor-not-allowed"
+                                                    disabled:opacity-40 disabled:cursor-not-allowed 
+                                                    cursor-pointer 
+                                                `}
                                         >
-                                            Check Now
+                                            {
+                                                isCheckNowLoading?
+                                                (<svg className="h-5 w-5 animate-spin text-blue-600" xmlns="http://w3.org" fill="none" viewBox="0 0 24 24">
+                                                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                    </svg>
+                                                ): ("Check")
+                                            }
+                                            
                                         </button>
                                     </td>
 
