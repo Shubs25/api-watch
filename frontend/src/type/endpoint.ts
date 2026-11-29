@@ -1,3 +1,5 @@
+import type { HealthCheck } from './healthCheck'
+
 export type Endpoint = {
   id: string
   name: string
@@ -8,4 +10,9 @@ export type Endpoint = {
   active: boolean
   createdAt: string
   updatedAt: string
+}
+
+
+export type EndpointWithHealth = Endpoint & {
+  health: HealthCheck | null
 }
