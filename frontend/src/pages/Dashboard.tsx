@@ -14,7 +14,7 @@ function Dashboard({ refreshTrigger }: DashboardProps) {
   const [endpoints, setEndpoints] = useState<EndpointWithHealth[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [loadingForCheckNow, setloadingForCheckNow] = useState(false);
+
 
   async function loadEndpoints() {
     try {
@@ -47,20 +47,7 @@ function Dashboard({ refreshTrigger }: DashboardProps) {
     }
   }
 
-  async function handleCheck(endpointId: string) {
-    try {
-      setloadingForCheckNow(true)
-        await triggerHealthCheck(endpointId)
-    } catch (err) {
-        setError(
-            err instanceof Error
-                ? err.message
-                : 'Failed to trigger health check.'
-        )
-    } finally {
-      setloadingForCheckNow(false);
-    }
-}
+  
 
   useEffect(() => {
     loadEndpoints()
@@ -90,7 +77,7 @@ function Dashboard({ refreshTrigger }: DashboardProps) {
       ) : error ? (
         <p className="text-rose-400">{error}</p>
       ) : (
-        <EndpointTable endpoints={endpoints} onCheck={handleCheck} isCheckNowLoading={loadingForCheckNow} />
+        <EndpointTable endpoints={endpoints} />
       )}
     </div>
   )
