@@ -24,7 +24,7 @@ public class HealthCheckService {
     }
 
     @Transactional
-    public void recordHealthCheck(HealthCheckCompleted event) {
+    public HealthCheckEntity recordHealthCheck(HealthCheckCompleted event) {
 
         EventMetadata metadata = event.getMetadata();
         HealthCheckCompletedPayload payload = event.getPayload();
@@ -46,6 +46,8 @@ public class HealthCheckService {
         entity.setCheckedAt(payload.getCheckedAt());
 
         healthCheckDao.save(entity);
+
+        return entity;
     }
 
     @Transactional(readOnly = true)
@@ -53,6 +55,10 @@ public class HealthCheckService {
         HealthCheckEntity healthCheckEntity = healthCheckDao.getLatestHealthCheckRecordByEndpointId(endpointId)
                 .orElseThrow(() -> new NoHealthCheckRecordFoundException("No Health Check Record Found"));
 
+        return entityToDto(healthCheckEntity);
+    }
+
+    public HealthCheckResponseDTO entityToDto(HealthCheckEntity healthCheckEntity) {
         HealthCheckResponseDTO dto = new HealthCheckResponseDTO();
         dto.setEndpointId(healthCheckEntity.getEndpointId());
         dto.setStatus(healthCheckEntity.getStatus());
