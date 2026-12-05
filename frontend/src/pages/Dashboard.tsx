@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import EndpointTable from '../components/EndpointTable'
-import { getEndpoints, triggerHealthCheck } from '../services/endpointService'
+import { getEndpoints } from '../services/endpointService'
 import { getLatestHealthCheck } from '../services/analyticsService'
 import type { EndpointWithHealth } from '../type/endpoint'
 import SummaryCard from '../components/SummaryCard'
@@ -71,10 +71,11 @@ function Dashboard({ refreshTrigger }: DashboardProps) {
 
       <h2>At a glance</h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <SummaryCard title={"Total Endpoints"} value={totalEndpoints} description={"Total Registered Endpoints"} accent={"emerald"}/>
-        <SummaryCard title={"Up Endpoints"} value={activeEndpoints} description={"Endpoints that are enabled for monitoring"} accent={"emerald"}/>
-        <SummaryCard title={"Down Endpoints"} value={inactiveEndpoints} description={"Endpoints that are not responding/down"} accent={"rose"}/>
+        <SummaryCard title={"Up Endpoints"} value={upEndpoints} description={"Endpoints that are enabled for monitoring and responding"} accent={"emerald"}/>
+        <SummaryCard title={"Down Endpoints"} value={downEndpoints} description={"Endpoints that are not responding/down"} accent={"rose"}/>
+        <SummaryCard title={"Inactive"} value={inactiveEndpoints} description={"Endpoints that are not enabled for monitoring"} accent={"slate"}/>
       </div>
 
       {loading ? (

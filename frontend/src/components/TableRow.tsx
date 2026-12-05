@@ -57,44 +57,17 @@ function TableRow({ endpoint, key_, sseHandlers }: TableRowProps) {
         toast.success('Checked Successfully!')
     }, [sseStore.events?.[endpoint.id]]);
 
-    // function handleImmediateCheck() {
-    //     const latestStatus = sseStore.events?.[endpoint.id]?.status;
-    //     const latestResponseTime = sseStore.events?.[endpoint.id]?.responseTimeMs;
-    //     const latestLastChecked = sseStore.events?.[endpoint.id]?.checkedAt;
-
-    //     setStatus(latestStatus === 'STATUS_UP'
-    //         ? 'UP'
-    //         : latestStatus === 'STATUS_DOWN'
-    //             ? 'DOWN'
-    //             : 'Unknown'
-    //     );
-
-    //     setResponseTime(latestResponseTime
-    //         ? `${latestResponseTime} ms`
-    //         : '--');
-
-    //     setLastChecked(latestLastChecked
-    //         ? new Date(latestLastChecked).toLocaleString()
-    //         : 'Never');
-    // }
-
 
     async function handleCheck(endpointId: string, immediate: boolean = false) {
         try {
             setloadingForCheckNow(true);
             await triggerHealthCheck(endpointId);
-            // if (immediate)
-            //     handleImmediateCheck();
 
         } catch (err) {
-            // setError(
-            //     err instanceof Error
-            //         ? err.message
-            //         : 'Failed to trigger health check.'
-            // );
             toast.error('Something went wrong!')
             setloadingForCheckNow(false);
         } finally {
+            // TODO: need to do something here
             // setloadingForCheckNow(false);
         }
     }

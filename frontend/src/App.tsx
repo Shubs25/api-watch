@@ -1,12 +1,11 @@
 import { useState } from 'react'
-import Sidebar from './components/Sidebar'
 import Header from './components/Header'
 import Dashboard from './pages/Dashboard'
 import AddEndpointModal, {
   type NewEndpoint,
 } from './components/AddEndpointModal'
 import { createEndpoint } from './services/endpointService'
-import { Toaster, toast } from 'sonner';
+import { Toaster } from 'sonner';
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false)
