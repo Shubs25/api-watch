@@ -6,6 +6,7 @@ import AddEndpointModal, {
   type NewEndpoint,
 } from './components/AddEndpointModal'
 import { createEndpoint } from './services/endpointService'
+import { Toaster, toast } from 'sonner';
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -22,7 +23,21 @@ function App() {
 
   return (
     <div className="min-h-screen w-full bg-slate-950 flex">
-      <Sidebar />
+      <Toaster 
+        position="bottom-center" 
+        theme="dark" 
+        richColors 
+        toastOptions={{
+          style: {
+            background: '#162032', 
+            color: '#F1F5F9',
+            border: '1px solid #283548',
+            boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.6)',
+            borderRadius: '8px',
+          },
+        }}
+      />
+      {/* <Sidebar /> */}
 
       <main className="flex-1 min-w-0 min-h-screen">
         <Header onAddEndpoint={() => setIsModalOpen(true)} />

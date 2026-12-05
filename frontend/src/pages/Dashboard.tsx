@@ -3,6 +3,7 @@ import EndpointTable from '../components/EndpointTable'
 import { getEndpoints, triggerHealthCheck } from '../services/endpointService'
 import { getLatestHealthCheck } from '../services/analyticsService'
 import type { EndpointWithHealth } from '../type/endpoint'
+import SummaryCard from '../components/SummaryCard'
 
 // dashboard imports to go here
 
@@ -68,9 +69,13 @@ function Dashboard({ refreshTrigger }: DashboardProps) {
   return (
     <div className="p-8 space-y-8">
 
-      {/* Dash heading */}
+      <h2>At a glance</h2>
 
-      {/* SummaryCard layout. - need to use the calculated values above. */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <SummaryCard title={"Total Endpoints"} value={totalEndpoints} description={"Total Registered Endpoints"} accent={"emerald"}/>
+        <SummaryCard title={"Up Endpoints"} value={activeEndpoints} description={"Endpoints that are enabled for monitoring"} accent={"emerald"}/>
+        <SummaryCard title={"Down Endpoints"} value={inactiveEndpoints} description={"Endpoints that are not responding/down"} accent={"rose"}/>
+      </div>
 
       {loading ? (
         <p className="text-slate-400">Loading dashboard...</p>
