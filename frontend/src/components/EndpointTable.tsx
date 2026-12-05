@@ -1,52 +1,13 @@
 import { useEffect, useState } from 'react';
-import type { Endpoint, EndpointWithHealth } from '../type/endpoint';
+import type { EndpointWithHealth } from '../type/endpoint';
 import TableRow from './TableRow'
 import sseConsumer from '../services/SseConsumerService';
 import type { sseStore as sseStoreType } from "../type/sseStore";
 
-// type Endpoint = {
-//     id: string
-//     name: string
-//     url: string
-//     method: string
-//     status: 'UP' | 'DOWN'
-//     responseTime: number | null
-//     lastChecked: string
-// }
 
 type EndpointTableProps = {
     endpoints: EndpointWithHealth[],
 }
-
-// const mockEndpoints: EndpointWithHealth[] = [
-//     {
-//         id: '1',
-//         name: 'Payment API',
-//         url: 'https://api.example.com/payments',
-//         method: 'GET',
-//         status: 'UP',
-//         responseTime: 124,
-//         lastChecked: 'Just now',
-//     },
-//     {
-//         id: '2',
-//         name: 'User Service',
-//         url: 'https://users.example.com',
-//         method: 'GET',
-//         status: 'DOWN',
-//         responseTime: null,
-//         lastChecked: '30 seconds ago',
-//     },
-//     {
-//         id: '3',
-//         name: 'Authentication API',
-//         url: 'https://auth.example.com',
-//         method: 'GET',
-//         status: 'UP',
-//         responseTime: 86,
-//         lastChecked: 'Just now',
-//     },
-// ]
 
 const ANALYTICS_API_BASE_URL = import.meta.env.VITE_ANALYTICS_API_BASE_URL
 
