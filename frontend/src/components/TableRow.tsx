@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { EndpointWithHealth } from "../type/endpoint"
 import { triggerHealthCheck } from '../services/endpointService'
+import { toast } from 'sonner';
 
 
 type TableRowProps = {
@@ -53,6 +54,7 @@ function TableRow({ endpoint, key_, sseHandlers }: TableRowProps) {
                 : 'Never'
         );
         setloadingForCheckNow(false);
+        toast.success('Checked Successfully!')
     }, [sseStore.events?.[endpoint.id]]);
 
     // function handleImmediateCheck() {
@@ -85,11 +87,13 @@ function TableRow({ endpoint, key_, sseHandlers }: TableRowProps) {
             //     handleImmediateCheck();
 
         } catch (err) {
-            setError(
-                err instanceof Error
-                    ? err.message
-                    : 'Failed to trigger health check.'
-            );
+            // setError(
+            //     err instanceof Error
+            //         ? err.message
+            //         : 'Failed to trigger health check.'
+            // );
+            toast.error('Something went wrong!')
+            setloadingForCheckNow(false);
         } finally {
             // setloadingForCheckNow(false);
         }
