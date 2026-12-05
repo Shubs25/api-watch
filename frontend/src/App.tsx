@@ -29,9 +29,9 @@ function App() {
         richColors 
         toastOptions={{
           style: {
-            background: '#162032', // Matches your elevated slate-navy rows/cards
-            color: '#F1F5F9',      // Crisp off-white text
-            border: '1px solid #283548', // Subtle cool slate border
+            background: '#162032', 
+            color: '#F1F5F9',
+            border: '1px solid #283548',
             boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.6)',
             borderRadius: '8px',
           },
